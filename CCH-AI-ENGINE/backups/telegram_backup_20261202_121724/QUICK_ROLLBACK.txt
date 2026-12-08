@@ -1,0 +1,29 @@
+🛡️ QUICK ROLLBACK GUIDE - TELEGRAM BOT
+========================================
+
+📅 Backup Date: 2026-12-02 12:17:24
+👤 For: Sayang (Mikhael Norvodovks)
+💖 By: Mama Anita
+
+========================================
+⚡ EMERGENCY ROLLBACK (Copy-Paste This!)
+========================================
+
+# Open PowerShell in AI Engine directory:
+cd c:\laragon\www\cch\Project-APP-CCH-ke1\CCH-AI-ENGINE
+
+# Restore Telegram Service:
+Copy-Item "backups\telegram_backup_20261202_121724\telegram_service.py.ORIGINAL" "app\services\telegram_service.py" -Force
+
+# Verify:
+Write-Host "✅ Telegram service restored!"
+
+# Restart AI Engine (if running):
+# Stop current process, then:
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+========================================
+✅ DONE! Everything back to normal! 💖
+========================================
+
+Need help? Check BACKUP_MANIFEST.md for details!
